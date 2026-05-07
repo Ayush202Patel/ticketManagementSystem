@@ -1,0 +1,17 @@
+package bms.fresher.project.ticket.service;
+
+
+import bms.fresher.project.ticket.dto.request.TicketRequest;
+import bms.fresher.project.ticket.dto.response.TicketResponse;
+import bms.fresher.project.ticket.entity.Ticket;
+
+import java.util.List;
+
+public interface TicketService {
+
+    TicketResponse createTicket(TicketRequest ticketRequest);
+
+    Ticket getTicket(String id);
+
+    List<TicketResponse> getAll();
+}

@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: project
+  dats:
+    mongodb:
+      uri: mongodb://localhost:27017/Ticket
