@@ -20,12 +20,17 @@ public class TicketController {
     }
 
     @GetMapping("/ticket/{id}")
-    public Ticket getTicket(@RequestParam String id) {
+    public TicketResponse getTicket(@RequestParam String id) {
         return ticketService.getTicket(id);
     }
 
     @GetMapping("/tickets")
     public List<TicketResponse> getTickets() {
         return ticketService.getAll();
+    }
+
+    @DeleteMapping("/ticket/{id}")
+    public String deleteTicket(@RequestParam String id) {
+        return ticketService.deleteTicket(id);
     }
 }

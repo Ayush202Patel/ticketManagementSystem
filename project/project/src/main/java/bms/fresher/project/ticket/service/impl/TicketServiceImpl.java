@@ -3,6 +3,7 @@ package bms.fresher.project.ticket.service.impl;
 import bms.fresher.project.ticket.dto.request.TicketRequest;
 import bms.fresher.project.ticket.dto.response.TicketResponse;
 import bms.fresher.project.ticket.entity.Ticket;
+import bms.fresher.project.ticket.enums.TicketStatus;
 import bms.fresher.project.ticket.mapper.TicketMapper;
 import bms.fresher.project.ticket.repository.TicketRepository;
 import bms.fresher.project.ticket.service.TicketService;
@@ -25,9 +26,10 @@ public class TicketServiceImpl implements TicketService {
     }
 
     @Override
-    public Ticket getTicket(String id) {
+    public TicketResponse getTicket(String id) {
         Ticket result= ticketRepository.findById(id).get();
-        return result;
+        TicketResponse ticketResponse=ticketMapper.toResponse(result);
+        return ticketResponse;
     }
 
     @Override
@@ -39,5 +41,12 @@ public class TicketServiceImpl implements TicketService {
             result.add(response);
         }
         return result;
+    }
+
+    @Override
+    public String deleteTicket(String id){
+        Ticket result= ticketRepository.findById(id).get();
+        result.setStatus(TicketStatus.CLOSED);
+        return result.getStatus().toString();
     }
 }

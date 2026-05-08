@@ -11,7 +11,9 @@ public interface TicketService {
 
     TicketResponse createTicket(TicketRequest ticketRequest);
 
-    Ticket getTicket(String id);
+    TicketResponse getTicket(String id);
 
     List<TicketResponse> getAll();
+
+    String deleteTicket(String id);
 }
