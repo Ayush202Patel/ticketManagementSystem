@@ -10,6 +10,7 @@ import bms.fresher.project.ticket.service.TicketService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,7 +47,22 @@ public class TicketServiceImpl implements TicketService {
     @Override
     public String deleteTicket(String id){
         Ticket result= ticketRepository.findById(id).get();
-        result.setStatus(TicketStatus.CLOSED);
-        return result.getStatus().toString();
+        if(result!=null){
+            result.setStatus(TicketStatus.CLOSED);
+            result.setClosedAt(LocalDateTime.now());
+            ticketRepository.save(result);
+            return "Ticket "+result.getStatus().toString();
+        }else{
+            return "Ticket Not Found";
+        }
+    }
+
+    @Override
+    public TicketResponse updateStatus(String id, TicketStatus status) {
+        Ticket result= ticketRepository.findById(id).get();
+        result.setStatus(status);
+        result.setUpdatedAt(LocalDateTime.now());
+        Ticket updated=ticketRepository.save(result);
+        return ticketMapper.toResponse(updated);
     }
 }
